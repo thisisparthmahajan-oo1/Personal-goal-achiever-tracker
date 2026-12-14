@@ -3,7 +3,7 @@ import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex max-w-xl flex-col items-center px-8 py-32 text-center">
+    <main className="mx-auto flex max-w-xl flex-col items-center px-6 py-16 text-center sm:px-8 sm:py-32">
       <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground mb-3">
         404
       </p>

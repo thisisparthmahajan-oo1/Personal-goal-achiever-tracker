@@ -10,6 +10,7 @@ import { list as listTasks } from "@/lib/repositories/tasks";
 import { listForGoal as listNotes } from "@/lib/repositories/goal-notes";
 import { GoalNoteKind } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function GoalNotesPage({
   if (!goal) notFound();
 
   return (
-    <PrivacyScope id={goal._id} className="mx-auto max-w-4xl px-8 py-10">
+    <PrivacyScope id={goal._id} className={pageContainer("4xl")}>
       <Link
         href={`/goals/${goal._id}`}
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -50,13 +51,13 @@ export default async function GoalNotesPage({
       </Link>
 
       <header className="mt-6 mb-8 flex items-end justify-between gap-4">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
+        <div className="min-w-0">
+          <p className="truncate text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
             <span className="text-primary">●</span>
             <span className="ml-2 priv">{goal.title}</span>
             <span className="ml-2">/ Notes</span>
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">Notes</h1>
+          <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Notes</h1>
           <p className="priv mt-2 text-sm text-muted-foreground">
             {notes.length === 0
               ? filter === "all"

@@ -5,6 +5,7 @@ import { QuickAddTodo } from "@/components/todos/QuickAddTodo";
 import { TodoRow } from "@/components/todos/TodoRow";
 import { OpenTodosList } from "@/components/todos/OpenTodosList";
 import type { Todo } from "@/lib/schemas";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -57,13 +58,13 @@ export default async function TodosPage() {
     t.source_meeting_id ? meetingById.get(t.source_meeting_id) ?? null : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className={pageContainer("3xl")}>
       <header className="mb-8">
         <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
           <span className="text-primary">●</span>
           <span className="ml-2">Daily TODOs</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">Today's list</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Today's list</h1>
         <p className="priv mt-2 text-sm text-muted-foreground">
           {openTodos.length === 0
             ? "Nothing open."

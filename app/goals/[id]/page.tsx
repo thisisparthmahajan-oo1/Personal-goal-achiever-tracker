@@ -27,6 +27,7 @@ import { GoalResources } from "@/components/goal/GoalResources";
 import { GoalTodosSection } from "@/components/goal/GoalTodosSection";
 import { GoalArchiveButton } from "@/components/goal/GoalArchiveButton";
 import { deleteGoalAction } from "@/app/actions/goals";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function GoalDetailPage({
   const deleteThis = deleteGoalAction.bind(null, goal._id);
 
   return (
-    <PrivacyScope id={goal._id} className="mx-auto max-w-6xl px-8 py-10">
+    <PrivacyScope id={goal._id} className={pageContainer("6xl")}>
       <Link
         href="/"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
@@ -97,9 +98,9 @@ export default async function GoalDetailPage({
         Dashboard
       </Link>
 
-      <header className="mt-6 mb-10 flex items-start justify-between gap-6">
+      <header className="mt-6 mb-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 mb-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
             <span
               className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${
                 STATUS_STYLE[goal.status]
@@ -130,7 +131,7 @@ export default async function GoalDetailPage({
               );
             })()}
           </div>
-          <h1 className="priv text-4xl font-semibold tracking-tight">{goal.title}</h1>
+          <h1 className="priv text-3xl font-semibold tracking-tight break-words sm:text-4xl">{goal.title}</h1>
           {goal.description && (
             <p className="priv mt-3 text-base text-muted-foreground max-w-2xl">
               {goal.description}
@@ -150,7 +151,7 @@ export default async function GoalDetailPage({
             </p>
           )}
         </div>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex flex-wrap gap-2 sm:shrink-0">
           <PrivacyEye id={goal._id} />
           <Link
             href={`/goals/${goal._id}/notes`}

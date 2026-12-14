@@ -79,7 +79,7 @@ export function SeriesHeader({ series }: { series: MeetingSeries }) {
             placeholder="Cadence (e.g. Mondays 4pm)"
             disabled={pending}
             maxLength={100}
-            className="priv min-w-[200px] flex-1 rounded-md border border-border/40 bg-card/40 px-2 py-1 text-sm outline-none placeholder:text-muted-foreground/50"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[200px] flex-1 rounded-md border border-border/40 bg-card/40 px-2 py-1 text-sm outline-none placeholder:text-muted-foreground/50"
           />
           <input
             value={attendees}
@@ -87,7 +87,7 @@ export function SeriesHeader({ series }: { series: MeetingSeries }) {
             placeholder="Default attendees"
             disabled={pending}
             maxLength={500}
-            className="priv min-w-[220px] flex-1 rounded-md border border-border/40 bg-card/40 px-2 py-1 text-sm outline-none placeholder:text-muted-foreground/50"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[220px] flex-1 rounded-md border border-border/40 bg-card/40 px-2 py-1 text-sm outline-none placeholder:text-muted-foreground/50"
           />
           <button
             type="button"

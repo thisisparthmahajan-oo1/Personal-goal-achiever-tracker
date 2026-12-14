@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Plane } from "lucide-react";
 import { listTrips } from "@/lib/repositories/trips";
 import { getActiveProfileSlug } from "@/lib/profile";
 import { NewTripForm } from "@/components/library/trips/NewTripForm";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export default async function TripsIndexPage() {
   const trips = await listTrips({ archived: false });
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className={pageContainer("3xl")}>
       <Link
         href="/library"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -29,7 +30,7 @@ export default async function TripsIndexPage() {
           <span className="text-primary">●</span>
           <span className="ml-2">Trips</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">Travel plans</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Travel plans</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           One page per trip.
         </p>

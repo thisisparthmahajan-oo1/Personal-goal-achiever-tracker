@@ -63,7 +63,7 @@ export function GoalNoteRow({
 
   return (
     <div className="group rounded-xl border border-border/30 bg-card/40 p-4 transition-colors hover:bg-card/60">
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         {editing ? (
           <>
             <KindToggle value={kind} onChange={setKind} disabled={pending} />
@@ -79,11 +79,11 @@ export function GoalNoteRow({
             <KindChip kind={note.kind} />
             {taskTitle && (
               <span
-                className="priv inline-flex items-center gap-1 rounded-md border border-border/40 bg-muted/30 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
+                className="priv inline-flex min-w-0 max-w-full items-center gap-1 rounded-md border border-border/40 bg-muted/30 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
                 title={taskTitle}
               >
                 <NotebookText className="size-2.5" />
-                <span className="max-w-[260px] truncate">{taskTitle}</span>
+                <span className="min-w-0 max-w-[260px] truncate">{taskTitle}</span>
               </span>
             )}
           </>
@@ -115,7 +115,7 @@ export function GoalNoteRow({
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex items-center gap-1 transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100">
             <button
               type="button"
               onClick={() => setEditing(true)}

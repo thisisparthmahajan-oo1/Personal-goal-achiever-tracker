@@ -194,7 +194,7 @@ export function TodoRow({
             }}
             disabled={pending}
             title="Edit title"
-            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground"
+            className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-muted hover:text-foreground"
           >
             <Pencil className="size-3.5" />
           </button>
@@ -204,7 +204,7 @@ export function TodoRow({
             title={expanded ? "Hide notes" : hasNotes ? "Show notes" : "Add notes"}
             className={cn(
               "rounded p-1 text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground",
-              expanded || hasNotes ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              expanded || hasNotes ? "opacity-100" : "can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100"
             )}
           >
             <ChevronDown
@@ -222,7 +222,7 @@ export function TodoRow({
             }}
             disabled={pending}
             title="Delete"
-            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/20 hover:text-destructive"
+            className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-destructive/20 hover:text-destructive"
           >
             <Trash2 className="size-3.5" />
           </button>

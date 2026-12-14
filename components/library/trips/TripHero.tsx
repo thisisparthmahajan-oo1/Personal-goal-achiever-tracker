@@ -166,7 +166,7 @@ export function TripHero({ trip }: { trip: Trip }) {
                 }
               }}
               maxLength={200}
-              className="priv w-full bg-transparent text-4xl font-semibold tracking-tight outline-none"
+              className="priv w-full bg-transparent text-3xl sm:text-4xl font-semibold tracking-tight outline-none"
             />
           ) : (
             <button
@@ -174,13 +174,13 @@ export function TripHero({ trip }: { trip: Trip }) {
               onClick={() => setEditingTitle(true)}
               className="priv group flex items-baseline gap-2 text-left"
             >
-              <h1 className="text-4xl font-semibold tracking-tight">{trip.title}</h1>
-              <Pencil className="size-3.5 text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100" />
+              <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">{trip.title}</h1>
+              <Pencil className="size-3.5 text-muted-foreground/50 transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100" />
             </button>
           )}
 
           {/* Destination */}
-          <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <MapPin className="size-3.5" />
             {editingDest ? (
               <input
@@ -197,7 +197,7 @@ export function TripHero({ trip }: { trip: Trip }) {
                 }}
                 maxLength={200}
                 placeholder="Destination"
-                className="priv min-w-[120px] bg-transparent text-sm outline-none placeholder:text-muted-foreground/40"
+                className="priv min-w-0 flex-1 bg-transparent sm:min-w-[120px] sm:flex-none text-sm outline-none placeholder:text-muted-foreground/40"
               />
             ) : (
               <button

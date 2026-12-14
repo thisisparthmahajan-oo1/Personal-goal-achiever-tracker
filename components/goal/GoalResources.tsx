@@ -73,7 +73,7 @@ function ResourcePill({ resource }: { resource: GoalResource }) {
         onClick={copy}
         title={copied ? "Copied!" : "Copy link"}
         className={cn(
-          "ml-px inline-flex items-center justify-center rounded-md border border-border/30 bg-card/30 px-1 text-muted-foreground opacity-100 transition-opacity hover:text-primary sm:opacity-0 sm:group-hover/pill:opacity-100 sm:group-focus-within/pill:opacity-100",
+          "ml-px inline-flex items-center justify-center rounded-md border border-border/30 bg-card/30 px-1 text-muted-foreground transition-opacity hover:text-primary can-hover:opacity-0 can-hover:group-hover/pill:opacity-100 can-hover:group-focus-within/pill:opacity-100",
           copied && "text-primary opacity-100"
         )}
       >
@@ -88,7 +88,7 @@ function ResourcePill({ resource }: { resource: GoalResource }) {
         disabled={pending}
         title="Remove"
         className={cn(
-          "ml-px inline-flex items-center justify-center rounded-md border border-border/30 bg-card/30 px-1 text-muted-foreground opacity-100 transition-opacity hover:text-destructive sm:opacity-0 sm:group-hover/pill:opacity-100 sm:group-focus-within/pill:opacity-100",
+          "ml-px inline-flex items-center justify-center rounded-md border border-border/30 bg-card/30 px-1 text-muted-foreground transition-opacity hover:text-destructive can-hover:opacity-0 can-hover:group-hover/pill:opacity-100 can-hover:group-focus-within/pill:opacity-100",
           pending && "opacity-100"
         )}
       >
@@ -136,7 +136,7 @@ function AddResourceForm({
         }}
         placeholder="Label (e.g. Production dashboard)"
         disabled={pending}
-        className="min-w-[180px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+        className="min-w-0 basis-full sm:basis-auto sm:min-w-[180px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
       />
       <input
         value={url}
@@ -146,7 +146,7 @@ function AddResourceForm({
         }}
         placeholder="https://…"
         disabled={pending}
-        className="min-w-[220px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+        className="min-w-0 basis-full sm:basis-auto sm:min-w-[220px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
       />
       <button
         type="submit"

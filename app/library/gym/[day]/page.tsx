@@ -5,6 +5,7 @@ import { MovementList } from "@/components/gym/MovementList";
 import { ExerciseTable } from "@/components/gym/ExerciseTable";
 import { getDayBySlug, GYM_PLAN } from "@/lib/gym-plan";
 import { getMap as getWeightMap } from "@/lib/repositories/exercise-weights";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export default async function GymDayPage({
   const otherDays = GYM_PLAN.filter((d) => d.slug !== day.slug);
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-10">
+    <div className={pageContainer("5xl")}>
       <Link
         href="/library/gym"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -35,7 +36,7 @@ export default async function GymDayPage({
           <span className="text-primary">●</span>
           <span className="ml-2">Library / Gym / Day {day.number}</span>
         </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight break-words sm:text-4xl">
           Day {day.number} — {day.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl">

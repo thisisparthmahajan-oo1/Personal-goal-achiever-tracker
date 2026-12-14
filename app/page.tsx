@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { GoalCard } from "@/components/dashboard/GoalCard";
 import { StaggerFade, FadeInItem } from "@/components/motion/StaggerFade";
 import { getDashboardSummary } from "@/lib/repositories/goals";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -14,14 +15,14 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-8 py-10">
-      <header className="mb-10 flex items-end justify-between gap-4">
+    <div className={pageContainer("7xl")}>
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
         <div>
           <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
             <span className="text-primary">●</span>
             <span className="ml-2">Dashboard / Goals</span>
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">
             Focus areas
           </h1>
           <p className="priv mt-2 text-sm text-muted-foreground">
@@ -73,7 +74,7 @@ export default async function Home() {
               {archived.length}
             </span>
           </summary>
-          <div className="mt-5 grid grid-cols-1 gap-5 opacity-60 transition-opacity hover:opacity-100 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-5 opacity-80 transition-opacity can-hover:opacity-60 can-hover:hover:opacity-100 md:grid-cols-2 xl:grid-cols-3">
             {archived.map((g) => (
               <GoalCard key={g._id} goal={g} />
             ))}

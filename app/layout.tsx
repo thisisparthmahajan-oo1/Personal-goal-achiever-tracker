@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
@@ -21,6 +21,20 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Tracker",
   description: "Personal progress tracker",
+  appleWebApp: {
+    capable: true,
+    title: "Tracker",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+// Matches --background in globals.css so the iOS status bar / overscroll
+// area blends into the app when launched from the home screen.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0A0B0F",
 };
 
 export const dynamic = "force-dynamic";
@@ -40,7 +54,7 @@ export default async function RootLayout({
       data-privacy="hidden"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full overflow-hidden">
+      <body className="h-dvh overflow-hidden">
         <AmbientBackground />
         <PrivacyProvider>
           {isBareScreen ? children : <AppShell>{children}</AppShell>}

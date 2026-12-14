@@ -10,6 +10,7 @@ import { NewMeetingButton } from "@/components/library/meetings/NewMeetingButton
 import { MeetingSeriesCard } from "@/components/library/meetings/MeetingSeriesCard";
 import { MeetingRow } from "@/components/library/meetings/MeetingRow";
 import { cn } from "@/lib/utils";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,7 @@ export default async function MeetingsLandingPage({
   const countById = new Map(counts.map((c) => [c.id, c.count]));
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-10">
+    <div className={pageContainer("5xl")}>
       <Link
         href="/library"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -60,7 +61,7 @@ export default async function MeetingsLandingPage({
           <span className="text-primary">●</span>
           <span className="ml-2">Library / Meetings</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">Meetings</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Meetings</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Recurring 1:1s + ad-hoc reviews. Capture notes per meeting; action
           items become real TODOs in your daily list.

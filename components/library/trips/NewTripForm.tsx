@@ -60,7 +60,7 @@ export function NewTripForm() {
         placeholder="Trip title — e.g. Bali 2026"
         disabled={pending}
         maxLength={200}
-        className="min-w-[200px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+        className="min-w-0 basis-full sm:basis-auto sm:min-w-[200px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
       />
       <input
         value={destination}

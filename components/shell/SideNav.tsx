@@ -2,25 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Target, Library, Repeat, LayoutGrid, ListTodo, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AppMark } from "./AppMark";
 import { ProfileSwitcher } from "./ProfileSwitcher";
+import { NAV_ITEMS, isNavItemActive } from "./nav-items";
 import type { Profile } from "@/lib/schemas";
-
-type Item = {
-  href: string;
-  label: string;
-  icon: typeof Target;
-  enabled: boolean;
-};
-
-const ITEMS: Item[] = [
-  { href: "/", label: "Goals", icon: Target, enabled: true },
-  { href: "/habits", label: "Habits", icon: Repeat, enabled: true },
-  { href: "/todos", label: "Daily TODOs", icon: ListTodo, enabled: true },
-  { href: "/library", label: "Library", icon: Library, enabled: true },
-  { href: "/aggregator", label: "Aggregator", icon: LayoutGrid, enabled: false },
-];
 
 export function SideNav({
   profiles,
@@ -34,11 +21,7 @@ export function SideNav({
     <nav className="flex h-full flex-col">
       <div className="flex h-14 items-center gap-2.5 border-b border-border/30 px-5">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="relative size-7 rounded-md bg-gradient-to-br from-primary to-[oklch(0.74_0.14_175)] shadow-[0_0_20px_oklch(0.66_0.22_285/0.5)]">
-            <div className="absolute inset-0 flex items-center justify-center text-[12px] font-bold text-white">
-              T
-            </div>
-          </div>
+          <AppMark />
           <div className="flex flex-col leading-none">
             <span className="text-[13px] font-semibold tracking-[0.14em]">TRACKER</span>
             <span className="mt-0.5 text-[8px] uppercase tracking-[0.24em] text-muted-foreground">
@@ -52,13 +35,9 @@ export function SideNav({
       </div>
 
       <ul className="space-y-0.5 px-3 py-4">
-        {ITEMS.map((item) => {
+        {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const active =
-            item.enabled &&
-            (item.href === "/"
-              ? pathname === "/" || pathname.startsWith("/goals")
-              : pathname === item.href);
+          const active = isNavItemActive(item, pathname);
           if (!item.enabled) {
             return (
               <li key={item.href}>

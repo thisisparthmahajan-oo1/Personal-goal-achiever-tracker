@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { BookTable } from "@/components/notes/BookTable";
 import { AddBookInline } from "@/components/notes/AddBookInline";
 import { list as listBooks } from "@/lib/repositories/books";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export default async function BooksPage() {
   const pipelined = books.filter((b) => b.status === "pipelined").length;
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-10">
+    <div className={pageContainer("6xl")}>
       <Link
         href="/library"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -28,7 +29,7 @@ export default async function BooksPage() {
             <span className="text-primary">●</span>
             <span className="ml-2">Library / Books</span>
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">Books to read</h1>
+          <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Books to read</h1>
           <p className="priv mt-2 text-sm text-muted-foreground">
             {books.length === 0
               ? "Nothing logged yet."

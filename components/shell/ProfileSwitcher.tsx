@@ -15,9 +15,11 @@ import { cn } from "@/lib/utils";
 export function ProfileSwitcher({
   profiles,
   activeSlug,
+  className,
 }: {
   profiles: Profile[];
   activeSlug: string;
+  className?: string;
 }) {
   const [pending, startTransition] = useTransition();
   if (profiles.length === 0) return null;
@@ -42,7 +44,8 @@ export function ProfileSwitcher({
         className={cn(
           "h-7 w-full justify-between gap-2 rounded-md border px-2 text-[10px] uppercase tracking-[0.16em]",
           tint,
-          pending && "opacity-60"
+          pending && "opacity-60",
+          className
         )}
       >
         <SelectValue>{active.name}</SelectValue>

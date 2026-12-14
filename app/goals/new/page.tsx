@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { GoalForm } from "@/components/forms/GoalForm";
 import { createGoalAction } from "@/app/actions/goals";
+import { pageContainer } from "@/components/shell/page-container";
 
 export default function NewGoalPage() {
   return (
-    <div className="mx-auto max-w-2xl px-8 py-10">
+    <div className={pageContainer("2xl")}>
       <Link
         href="/"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -22,7 +23,7 @@ export default function NewGoalPage() {
           Define a focus area
         </h1>
       </header>
-      <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-card/60 p-8 backdrop-blur-xl"
+      <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-card/60 p-5 backdrop-blur-xl sm:p-8"
         style={{ boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.04)" }}>
         <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
         <GoalForm action={createGoalAction} submitLabel="Create goal" />

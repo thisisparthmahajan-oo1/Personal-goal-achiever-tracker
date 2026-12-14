@@ -51,7 +51,7 @@ export function QuickAddStashItem() {
           }}
           placeholder="Label (required) — what is this?"
           disabled={pending}
-          className="min-w-[200px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+          className="min-w-0 basis-full sm:basis-auto sm:min-w-[200px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
           maxLength={200}
         />
         <input
@@ -62,7 +62,7 @@ export function QuickAddStashItem() {
           }}
           placeholder="URL (optional)"
           disabled={pending}
-          className="min-w-[240px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+          className="min-w-0 basis-full sm:basis-auto sm:min-w-[240px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
           maxLength={2000}
         />
       </div>

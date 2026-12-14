@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Dumbbell } from "lucide-react";
 import { GYM_PLAN } from "@/lib/gym-plan";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
 export default function GymPage() {
   return (
-    <div className="mx-auto max-w-5xl px-8 py-10">
+    <div className={pageContainer("5xl")}>
       <Link
         href="/library"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -20,7 +21,7 @@ export default function GymPage() {
           <span className="text-primary">●</span>
           <span className="ml-2">Library / Gym</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">4-day split</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">4-day split</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
           Beginner home plan — dumbbells + bodyweight, with low-anchor band
           warm-ups and assisted cool-downs. Each main exercise has a YouTube

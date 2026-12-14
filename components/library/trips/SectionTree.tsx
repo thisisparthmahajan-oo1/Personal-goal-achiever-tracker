@@ -43,6 +43,8 @@ import type {
   MealTag,
 } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
+import { MoveButtons } from "@/components/motion/MoveButtons";
+import { useDragOrder } from "@/lib/hooks/use-drag-order";
 import { RichEditor } from "@/components/editor/RichEditor";
 import { stripHtml } from "@/components/editor/plain-text";
 import { daysUntil, formatDateShort, toDateInputValue } from "@/lib/trip-helpers";
@@ -135,57 +137,6 @@ function dueLabel(due: Date | null): string {
   return `${formatDateShort(due)} · ${d}d`;
 }
 
-/** Drag-to-reorder state + handlers for a sibling id list, mirroring
- * components/todos/OpenTodosList.tsx's native-HTML5-drag pattern. */
-function useDragOrder(ids: string[], onReorder: (next: string[]) => void) {
-  const [order, setOrder] = useState<string[]>(ids);
-  const [draggedId, setDraggedId] = useState<string | null>(null);
-  const [overId, setOverId] = useState<string | null>(null);
-  const key = ids.join(",");
-
-  useEffect(() => setOrder(ids), [key]);
-
-  const onDragStart = (id: string) => (e: React.DragEvent) => {
-    setDraggedId(id);
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", id);
-  };
-
-  const onDragOver = (id: string) => (e: React.DragEvent) => {
-    if (!draggedId || draggedId === id) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
-    if (overId !== id) setOverId(id);
-  };
-
-  const onDragLeave = (id: string) => () => {
-    if (overId === id) setOverId(null);
-  };
-
-  const onDrop = (targetId: string) => (e: React.DragEvent) => {
-    e.preventDefault();
-    if (!draggedId || draggedId === targetId) {
-      setDraggedId(null);
-      setOverId(null);
-      return;
-    }
-    const next = order.filter((id) => id !== draggedId);
-    const idx = next.indexOf(targetId);
-    next.splice(idx, 0, draggedId);
-    setOrder(next);
-    setDraggedId(null);
-    setOverId(null);
-    onReorder(next);
-  };
-
-  const onDragEnd = () => {
-    setDraggedId(null);
-    setOverId(null);
-  };
-
-  return { order, draggedId, overId, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd };
-}
-
 export function SectionTree({
   tripId,
   sections,
@@ -241,6 +192,8 @@ export function SectionTree({
               spots={spotsOf(section._id)}
               allItemsBySection={itemsOf}
               allSpotsBySection={spotsOf}
+              onMoveUp={drag.mover(id, -1)}
+              onMoveDown={drag.mover(id, 1)}
             />
           </div>
         );
@@ -258,6 +211,8 @@ function SectionNode({
   spots,
   allItemsBySection,
   allSpotsBySection,
+  onMoveUp,
+  onMoveDown,
 }: {
   tripId: string;
   section: TripSection;
@@ -266,6 +221,9 @@ function SectionNode({
   spots: TripSpot[];
   allItemsBySection: (sectionId: string) => TripSectionItem[];
   allSpotsBySection: (sectionId: string) => TripSpot[];
+  /** Touch reorder among siblings; undefined at the list edge. */
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
 }) {
   const isSubsection = section.parent_id !== null;
   const isSpots = section.content_type === "spots";
@@ -314,11 +272,12 @@ function SectionNode({
       <div className="mb-3 flex items-center gap-2">
         <div
           title="Drag to reorder"
-          className="flex shrink-0 cursor-grab items-center text-muted-foreground/40 opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground active:cursor-grabbing"
+          className="hidden shrink-0 cursor-grab items-center text-muted-foreground/40 opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground active:cursor-grabbing can-hover:flex"
           aria-hidden
         >
           <GripVertical className="size-3.5" />
         </div>
+        <MoveButtons onUp={onMoveUp} onDown={onMoveDown} />
         <button
           type="button"
           onClick={() => setCollapsed((v) => !v)}
@@ -482,6 +441,8 @@ function SectionNode({
                   spots={allSpotsBySection(sub._id)}
                   allItemsBySection={allItemsBySection}
                   allSpotsBySection={allSpotsBySection}
+                  onMoveUp={subDrag.mover(id, -1)}
+                  onMoveDown={subDrag.mover(id, 1)}
                 />
               </div>
             );
@@ -694,7 +655,7 @@ function ItemRow({ tripId, item }: { tripId: string; item: TripSectionItem }) {
             title={expanded ? "Hide notes" : hasNotes ? "Show notes" : "Add notes"}
             className={cn(
               "rounded p-1 text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground",
-              expanded || hasNotes ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              expanded || hasNotes ? "opacity-100" : "can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100"
             )}
           >
             <ChevronDown
@@ -709,7 +670,7 @@ function ItemRow({ tripId, item }: { tripId: string; item: TripSectionItem }) {
             }}
             disabled={pending}
             title="Edit name"
-            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground"
+            className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-muted hover:text-foreground"
           >
             <Pencil className="size-3.5" />
           </button>
@@ -721,7 +682,7 @@ function ItemRow({ tripId, item }: { tripId: string; item: TripSectionItem }) {
             }}
             disabled={pending}
             title="Delete"
-            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/20 hover:text-destructive"
+            className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-destructive/20 hover:text-destructive"
           >
             <Trash2 className="size-3.5" />
           </button>
@@ -960,7 +921,7 @@ function SpotCard({ tripId, spot }: { tripId: string; spot: TripSpot }) {
             title={expanded ? "Hide notes" : hasNotes ? "Show notes" : "Add notes"}
             className={cn(
               "rounded p-1 text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground",
-              expanded || hasNotes ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              expanded || hasNotes ? "opacity-100" : "can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100"
             )}
           >
             <ChevronDown
@@ -975,7 +936,7 @@ function SpotCard({ tripId, spot }: { tripId: string; spot: TripSpot }) {
             }}
             disabled={pending}
             title="Delete"
-            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/20 hover:text-destructive"
+            className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-destructive/20 hover:text-destructive"
           >
             <Trash2 className="size-3.5" />
           </button>
@@ -1017,7 +978,7 @@ function SpotCard({ tripId, spot }: { tripId: string; spot: TripSpot }) {
             }}
             placeholder="What to try — e.g. Nasi goreng, es kelapa"
             maxLength={300}
-            className="priv min-w-[220px] flex-1 rounded-md border border-primary/40 bg-card/60 px-2 py-0.5 text-[11px] outline-none"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[220px] flex-1 rounded-md border border-primary/40 bg-card/60 px-2 py-0.5 text-[11px] outline-none"
           />
         ) : (
           <button
@@ -1043,7 +1004,7 @@ function SpotCard({ tripId, spot }: { tripId: string; spot: TripSpot }) {
               }
             }}
             placeholder="https://maps.google.com/…"
-            className="priv min-w-[180px] rounded-md border border-primary/40 bg-card/60 px-2 py-0.5 text-[11px] outline-none"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[180px] rounded-md border border-primary/40 bg-card/60 px-2 py-0.5 text-[11px] outline-none"
           />
         ) : spot.link ? (
           <a

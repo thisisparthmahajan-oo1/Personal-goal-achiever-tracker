@@ -46,7 +46,7 @@ export function NewSeriesForm() {
           placeholder="Cadence (Mondays 4pm, biweekly, etc.)"
           disabled={pending}
           maxLength={100}
-          className="min-w-[180px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
+          className="min-w-0 basis-full sm:basis-auto sm:min-w-[180px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
         />
         <input
           value={attendees}
@@ -54,7 +54,7 @@ export function NewSeriesForm() {
           placeholder="Default attendees (optional)"
           disabled={pending}
           maxLength={500}
-          className="min-w-[220px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
+          className="min-w-0 basis-full sm:basis-auto sm:min-w-[220px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
         />
         <button
           type="submit"

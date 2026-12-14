@@ -1,4 +1,4 @@
-import { BookRow } from "./BookRow";
+import { BookCard, BookRow } from "./BookRow";
 import type { BookEntry } from "@/lib/schemas";
 
 export function BookTable({ books }: { books: BookEntry[] }) {
@@ -12,7 +12,7 @@ export function BookTable({ books }: { books: BookEntry[] }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border/30 bg-card/30">
       <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      <table className="w-full text-left">
+      <table className="hidden w-full text-left md:table">
         <thead className="border-b border-border/30">
           <tr className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             <th className="px-3 py-3 font-medium">Name</th>
@@ -30,6 +30,11 @@ export function BookTable({ books }: { books: BookEntry[] }) {
           ))}
         </tbody>
       </table>
+      <ul className="divide-y divide-border/20 md:hidden">
+        {books.map((b) => (
+          <BookCard key={b._id} book={b} />
+        ))}
+      </ul>
     </div>
   );
 }

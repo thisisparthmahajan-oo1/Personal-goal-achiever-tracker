@@ -105,17 +105,18 @@ export function CommandPalette({ goals }: { goals: GoalRef[] }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex items-center gap-2 rounded-md border border-border/60 bg-muted/30 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/50 hover:text-foreground"
+        aria-label="Quick jump"
+        className="group flex items-center gap-2 rounded-md border border-border/60 bg-muted/30 p-2 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/50 hover:text-foreground md:px-2.5 md:py-1"
       >
-        <Search className="size-3.5" />
-        <span>Quick jump</span>
-        <span className="rounded border border-border/60 bg-background/40 px-1.5 py-0.5 font-mono text-[10px] tracking-tight">
+        <Search className="size-4 md:size-3.5" />
+        <span className="hidden md:inline">Quick jump</span>
+        <span className="hidden rounded border border-border/60 bg-background/40 px-1.5 py-0.5 font-mono text-[10px] tracking-tight can-hover:md:inline">
           ⌘K
         </span>
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="glass max-w-xl p-0 gap-0 overflow-hidden">
+        <DialogContent className="glass gap-0 overflow-hidden p-0 sm:max-w-xl max-md:top-[calc(env(safe-area-inset-top)+1rem)] max-md:translate-y-0">
           <DialogTitle className="sr-only">Command palette</DialogTitle>
           <DialogDescription className="sr-only">
             Quick navigation and actions
@@ -133,11 +134,11 @@ export function CommandPalette({ goals }: { goals: GoalRef[] }) {
               placeholder="Jump to anything…"
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
             />
-            <span className="rounded border border-border/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="hidden rounded border border-border/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground can-hover:inline">
               ESC
             </span>
           </div>
-          <ul className="max-h-[55vh] overflow-y-auto p-2">
+          <ul className="max-h-[40dvh] overflow-y-auto p-2 md:max-h-[55vh]">
             {items.length === 0 ? (
               <li className="px-3 py-8 text-center text-sm text-muted-foreground">
                 No matches
@@ -177,7 +178,7 @@ export function CommandPalette({ goals }: { goals: GoalRef[] }) {
             )}
           </ul>
           <div className="flex items-center justify-between border-t border-border/40 px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
-            <div className="flex items-center gap-3">
+            <div className="invisible flex items-center gap-3 can-hover:visible">
               <span className="flex items-center gap-1">
                 <kbd className="rounded border border-border/60 bg-background/40 px-1 font-mono">↑</kbd>
                 <kbd className="rounded border border-border/60 bg-background/40 px-1 font-mono">↓</kbd>

@@ -1,4 +1,8 @@
+import Link from "next/link";
 import { CommandPalette } from "./CommandPalette";
+import { AppMark } from "./AppMark";
+import { ProfileSwitcher } from "./ProfileSwitcher";
+import type { Profile } from "@/lib/schemas";
 import { PrivacyToggle } from "@/components/privacy/PrivacyToggle";
 import { cn } from "@/lib/utils";
 
@@ -13,19 +17,35 @@ type GoalRef = { _id: string; title: string };
 export function TopBar({
   stats,
   goals,
+  profiles,
+  activeSlug,
 }: {
   stats: Stats;
   goals: GoalRef[];
+  profiles: Profile[];
+  activeSlug: string;
 }) {
   return (
-    <div className="flex h-14 items-center justify-between px-6">
-      <div className="flex items-center gap-5 text-[11px] uppercase tracking-[0.18em]">
+    <div className="flex h-14 items-center justify-between gap-3 px-4 md:px-6">
+      {/* Mobile: brand + profile (the sidebar that normally holds them is hidden). */}
+      <div className="flex min-w-0 items-center gap-3 md:hidden">
+        <Link href="/" aria-label="Home">
+          <AppMark />
+        </Link>
+        <ProfileSwitcher
+          profiles={profiles}
+          activeSlug={activeSlug}
+          className="w-auto max-w-[140px]"
+        />
+      </div>
+
+      <div className="hidden items-center gap-5 text-[11px] uppercase tracking-[0.18em] md:flex">
         <Stat label="Active" value={stats.activeGoals.toString()} />
         <Separator />
         <Stat label="Avg progress" value={`${stats.avgProgress}%`} />
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-3 md:gap-4">
         <CommandPalette goals={goals} />
         <PrivacyToggle />
         <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">

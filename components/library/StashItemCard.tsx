@@ -74,7 +74,7 @@ export function StashItemCard({ item }: { item: StashItem }) {
             }}
             disabled={pending}
             maxLength={200}
-            className="priv min-w-[200px] flex-1 bg-transparent text-sm outline-none"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[200px] flex-1 bg-transparent text-sm outline-none"
           />
           <input
             value={url}
@@ -86,7 +86,7 @@ export function StashItemCard({ item }: { item: StashItem }) {
             disabled={pending}
             placeholder="URL (optional)"
             maxLength={2000}
-            className="priv min-w-[240px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
+            className="priv min-w-0 basis-full sm:basis-auto sm:min-w-[240px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/50"
           />
         </div>
         <RichEditor
@@ -173,7 +173,7 @@ export function StashItemCard({ item }: { item: StashItem }) {
           title={copied ? "Copied!" : hasUrl ? "Copy link" : "Copy text"}
           className={cn(
             "rounded p-1 text-muted-foreground transition-opacity hover:text-primary",
-            copied ? "text-primary opacity-100" : "opacity-0 group-hover:opacity-100"
+            copied ? "text-primary opacity-100" : "can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100"
           )}
         >
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
@@ -183,7 +183,7 @@ export function StashItemCard({ item }: { item: StashItem }) {
           onClick={() => setEditing(true)}
           disabled={pending}
           title="Edit"
-          className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground"
+          className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-muted hover:text-foreground"
         >
           <Pencil className="size-3.5" />
         </button>
@@ -195,7 +195,7 @@ export function StashItemCard({ item }: { item: StashItem }) {
           }}
           disabled={pending}
           title="Remove"
-          className="rounded p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/20 hover:text-destructive"
+          className="rounded p-1 text-muted-foreground transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-destructive/20 hover:text-destructive"
         >
           <Trash2 className="size-3.5" />
         </button>

@@ -11,7 +11,17 @@ import {
 // (OAuth/ACME/etc) — Claude probes /.well-known/oauth-protected-resource
 // when adding the MCP connector and needs a clean 404, not a redirect to
 // /login (which would read as a sign-in flow).
-const BYPASS_PREFIXES = ["/login", "/api/health", "/api/mcp", "/.well-known"];
+// The web manifest and generated icons are fetched by iOS "Add to Home Screen"
+// before any session exists, so they must load signed-out too.
+const BYPASS_PREFIXES = [
+  "/login",
+  "/api/health",
+  "/api/mcp",
+  "/.well-known",
+  "/manifest.webmanifest",
+  "/icon",
+  "/apple-icon",
+];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

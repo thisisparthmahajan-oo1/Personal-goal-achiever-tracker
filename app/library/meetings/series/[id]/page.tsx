@@ -9,6 +9,7 @@ import { listForMeeting } from "@/lib/repositories/todos";
 import { SeriesHeader } from "@/components/library/meetings/SeriesHeader";
 import { NewMeetingButton } from "@/components/library/meetings/NewMeetingButton";
 import { MeetingRow } from "@/components/library/meetings/MeetingRow";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function SeriesDetailPage({
   const countById = new Map(actionCounts.map((c) => [c.id, c.count]));
 
   return (
-    <div className="mx-auto max-w-4xl px-8 py-10">
+    <div className={pageContainer("4xl")}>
       <Link
         href="/library/meetings"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"

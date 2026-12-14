@@ -82,14 +82,14 @@ export function RecurrenceDialog({
               "rounded p-1 transition-colors",
               current
                 ? "text-primary hover:bg-primary/15"
-                : "text-muted-foreground opacity-0 group-hover:opacity-100 hover:bg-muted hover:text-foreground"
+                : "text-muted-foreground can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 hover:bg-muted hover:text-foreground"
             )}
           >
             <Repeat className="size-3.5" />
           </button>
         }
       />
-      <DialogContent className="glass max-w-md">
+      <DialogContent className="glass max-h-[85dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Recurrence</DialogTitle>
           <DialogDescription>
@@ -121,7 +121,7 @@ export function RecurrenceDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="interval" className="uppercase text-xs tracking-[0.18em] text-muted-foreground">
                 Every

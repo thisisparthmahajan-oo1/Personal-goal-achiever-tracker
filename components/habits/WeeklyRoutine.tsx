@@ -15,7 +15,8 @@ export function WeeklyRoutine({
   const today = new Date().getDay();
 
   return (
-    <div className="grid grid-cols-7 gap-2">
+    // Phones: horizontally scrolling day cards. md+: the full 7-column week.
+    <div className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-7 md:overflow-visible md:px-0 md:pb-0">
       {DAY_INDEX.map((d, i) => {
         const dayHabits = habits.filter((h) =>
           weekdaysByHabit[h._id]?.includes(d)
@@ -25,7 +26,7 @@ export function WeeklyRoutine({
           <div
             key={d}
             className={cn(
-              "relative flex min-h-[120px] flex-col gap-2 overflow-hidden rounded-xl border p-3 transition-colors",
+              "relative flex min-h-[120px] w-[140px] shrink-0 snap-start flex-col md:w-auto gap-2 overflow-hidden rounded-xl border p-3 transition-colors",
               isToday
                 ? "border-primary/40 bg-primary/[0.06]"
                 : "border-border/30 bg-card/30"

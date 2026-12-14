@@ -7,6 +7,7 @@ import { MeetingHeader } from "@/components/library/meetings/MeetingHeader";
 import { MeetingNotesEditor } from "@/components/library/meetings/MeetingNotesEditor";
 import { MeetingSectionsList } from "@/components/library/meetings/MeetingSectionsList";
 import { ActionItemsSection } from "@/components/library/meetings/ActionItemsSection";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function MeetingDetailPage({
   const backLabel = series ? series.title : "Meetings";
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className={pageContainer("3xl")}>
       <Link
         href={backHref}
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"

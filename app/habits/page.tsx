@@ -12,6 +12,7 @@ import {
   getHabitWeekdays,
 } from "@/lib/repositories/tasks";
 import { list as listGoals } from "@/lib/repositories/goals";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -120,14 +121,14 @@ export default async function HabitsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-10">
+    <div className={pageContainer("6xl")}>
       <header className="mb-8 flex items-end justify-between gap-4">
         <div>
           <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
             <span className="text-primary">●</span>
             <span className="ml-2">Habits</span>
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">Daily rituals</h1>
+          <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Daily rituals</h1>
           <p className="priv mt-2 text-sm text-muted-foreground">
             {habits.length === 0
               ? "No habits yet."

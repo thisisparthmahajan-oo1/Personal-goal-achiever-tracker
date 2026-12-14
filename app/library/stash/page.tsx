@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { list as listStash } from "@/lib/repositories/stash";
 import { QuickAddStashItem } from "@/components/library/QuickAddStashItem";
 import { StashItemCard } from "@/components/library/StashItemCard";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export default async function StashPage() {
   const items = await listStash();
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className={pageContainer("3xl")}>
       <Link
         href="/library"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
@@ -24,7 +25,7 @@ export default async function StashPage() {
           <span className="text-primary">●</span>
           <span className="ml-2">Library / Stash</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">Stash</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Stash</h1>
         <p className="priv mt-2 text-sm text-muted-foreground">
           {items.length === 0
             ? "No items yet — drop ad-hoc links you stumble upon below."

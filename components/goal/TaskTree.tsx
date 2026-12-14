@@ -152,8 +152,8 @@ function TaskNode({
   return (
     <li>
       <div
-        className="group flex items-center gap-2 rounded-md py-1.5 pr-2 hover:bg-muted/30"
-        style={{ paddingLeft: depth * 16 + 4 }}
+        className="group flex items-center gap-2 rounded-md py-1.5 pr-2 pl-[calc(var(--depth)*10px+4px)] hover:bg-muted/30 sm:pl-[calc(var(--depth)*16px+4px)]"
+        style={{ "--depth": depth } as React.CSSProperties}
       >
         {hasChildren ? (
           <button
@@ -251,7 +251,7 @@ function TaskNode({
             current={node.recurrence}
             disabled={node.weight > 0 || hasChildren}
           />
-          <div className="flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+          <div className="flex items-center gap-1 transition-opacity can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100">
             {canAddSubtask && (
               <button
                 type="button"
@@ -268,7 +268,10 @@ function TaskNode({
       </div>
 
       {node.recurrence && taskOccurrences && taskOccurrences.length > 0 && (
-        <div style={{ paddingLeft: depth * 16 + 28 }} className="pb-1">
+        <div
+          style={{ "--depth": depth } as React.CSSProperties}
+          className="pb-1 pl-[calc(var(--depth)*10px+28px)] sm:pl-[calc(var(--depth)*16px+28px)]"
+        >
           <OccurrenceStrip
             taskId={node._id}
             goalId={goalId}

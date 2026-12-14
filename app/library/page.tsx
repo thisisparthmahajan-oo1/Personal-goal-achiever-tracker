@@ -9,6 +9,7 @@ import {
 import { listTrips } from "@/lib/repositories/trips";
 import { getActiveProfileSlug } from "@/lib/profile";
 import type { ProfileKind } from "@/lib/schemas";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -91,13 +92,13 @@ export default async function LibraryIndexPage() {
   const tiles = allTiles.filter((t) => t.availableIn.includes(activeKind));
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-10">
+    <div className={pageContainer("5xl")}>
       <header className="mb-10">
         <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">
           <span className="text-primary">●</span>
           <span className="ml-2">Library</span>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">Reference & journals</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">Reference & journals</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Static-ish things that aren't goals or habits — gym splits, reading
           journals, anything else worth a single page.

@@ -5,6 +5,7 @@ import { get as getBook } from "@/lib/repositories/books";
 import { BookNotesEditor } from "@/components/notes/BookNotesEditor";
 import { BookSectionsList } from "@/components/notes/BookSectionsList";
 import { cn } from "@/lib/utils";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export default async function BookDetailPage({
   if (!book) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className={pageContainer("3xl")}>
       <Link
         href="/library/books"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"

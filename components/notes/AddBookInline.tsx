@@ -49,7 +49,7 @@ export function AddBookInline() {
   return (
     <form
       onSubmit={submit}
-      className="flex items-center gap-2 rounded-xl border border-border/40 bg-card/40 px-3 py-2"
+      className="flex flex-wrap items-center gap-2 rounded-xl border border-border/40 bg-card/40 px-3 py-2"
     >
       <input
         autoFocus
@@ -57,7 +57,7 @@ export function AddBookInline() {
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Book title"
         disabled={pending}
-        className="flex-1 min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
+        className="min-w-0 flex-1 basis-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/60 sm:basis-auto"
       />
       <div className="flex gap-0.5 rounded-md bg-muted/30 p-0.5">
         {(["fiction", "non-fiction"] as BookType[]).map((t) => (
@@ -81,7 +81,7 @@ export function AddBookInline() {
         onChange={(e) => setDomains(e.target.value)}
         placeholder="domains (comma sep)"
         disabled={pending}
-        className="w-48 bg-transparent text-xs outline-none placeholder:text-muted-foreground/50"
+        className="w-full bg-transparent text-xs sm:w-48 outline-none placeholder:text-muted-foreground/50"
       />
       <button
         type="submit"

@@ -6,6 +6,7 @@ import { listSections, listItems, listSpots } from "@/lib/repositories/trip-sect
 import { getActiveProfileSlug } from "@/lib/profile";
 import { TripHero } from "@/components/library/trips/TripHero";
 import { SectionTree } from "@/components/library/trips/SectionTree";
+import { pageContainer } from "@/components/shell/page-container";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function TripDetailPage({
   ]);
 
   return (
-    <div className="mx-auto max-w-4xl px-8 py-10">
+    <div className={pageContainer("4xl")}>
       <Link
         href="/library/trips"
         className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
